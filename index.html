@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Богдан та Інна — Весілля 20 серпня 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage:       #a4af8a;
+    --lavender:   #b1c0dd;
+    --cream:      #ffe8c0;
+    --white:      #ffffff;
+    --blue-light: #ccd8ee;
+    --blue-mid:   #8fa3c8;
+    --blue-deep:  #5a7aaa;
+    --ink:        #1C2B35;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  #hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .floral-tl, .floral-br {
+    position: absolute;
+    pointer-events: none;
+    opacity: .88;
+  }
+  .floral-tl { top: -10px; left: -10px; width: min(48vw, 340px); }
+  .floral-br { bottom: -10px; right: -10px; width: min(52vw, 380px); transform: rotate(180deg); }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--sage);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp .9s .3s forwards;
+  }
+
+  .hero-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp .9s .55s forwards;
+  }
+  .hero-names .name-top    { font-size: clamp(4rem, 14vw, 9rem); display: block; }
+  .hero-names .name-connector {
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.4rem, 4vw, 3rem);
+    color: var(--lavender);
+    display: block;
+    margin: -.3em 0;
+  }
+  .hero-names .name-bottom { font-size: clamp(4rem, 14vw, 9rem); display: block; }
+
+  .hero-date {
+    margin-top: 2.5rem;
+    font-size: clamp(.8rem, 2vw, 1rem);
+    letter-spacing: .3em;
+    color: var(--blue-mid);
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp .9s .8s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    opacity: 0;
+    animation: fadeUp .9s 1.4s forwards;
+  }
+  .hero-scroll span {
+    font-size: .65rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--lavender);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--lavender), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+  @keyframes scrollPulse { 0%,100%{opacity:.3;transform:scaleY(.7)} 50%{opacity:1;transform:scaleY(1)} }
+
+  .divider { text-align: center; padding: 1rem 0; }
+  .divider svg { color: var(--lavender); opacity: .45; }
+
+  section {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: .68rem;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    font-size: clamp(.88rem, 1.5vw, 1rem);
+    line-height: 1.85;
+    color: #3a4a55;
+    max-width: 60ch;
+  }
+
+  #invitation { text-align: center; }
+  #invitation p { max-width: 50ch; margin: 0 auto; }
+
+  .invite-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+    color: var(--sage);
+    display: block;
+    margin-bottom: .5rem;
+  }
+
+  #details {
+    background: linear-gradient(135deg, #f0f5fb 0%, #fff 100%);
+    max-width: 100%;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+  }
+  .details-inner { max-width: 900px; margin: 0 auto; }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin-top: 3rem;
+  }
+  .detail-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .detail-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--lavender), var(--blue-light));
+  }
+  .detail-icon { width: 40px; height: 40px; margin: 0 auto 1.2rem; color: var(--lavender); }
+  .detail-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: .6rem;
+  }
+  .detail-card p { font-size: .85rem; color: #6b7d88; max-width: 100%; line-height: 1.6; }
+
+  #palette { text-align: center; }
+  .palette-strip {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 2.5rem auto 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 420px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.08);
+  }
+  .swatch { flex: 1; height: 100px; position: relative; }
+  .swatch span {
+    position: absolute;
+    bottom: .6rem; left: 50%;
+    transform: translateX(-50%);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0,0,0,.2);
+  }
+  .palette-note { font-size: .82rem; color: var(--blue-mid); font-style: italic; }
+
+  #timeline {
+    background: var(--ink);
+    color: var(--white);
+    max-width: 100%;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+  }
+  #timeline h2 { color: #e8eef5; }
+  #timeline .section-label { color: var(--lavender); }
+
+  .timeline-list {
+    position: relative;
+    margin-top: 3rem;
+    padding-left: 2rem;
+  }
+  .timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--lavender), transparent);
+  }
+  .tl-item { position: relative; padding: 0 0 2.5rem 2rem; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 5px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--lavender);
+    box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px var(--lavender);
+  }
+  .tl-time {
+    font-size: .72rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: .35rem;
+    display: block;
+  }
+  .tl-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #e8eef5;
+    margin-bottom: .25rem;
+  }
+  .tl-item p { color: #8fa8b8; font-size: .85rem; max-width: 48ch; }
+
+  #location { text-align: center; }
+  .map-container {
+    margin: 2.5rem auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(61,110,138,.12);
+    max-width: 720px;
+    height: 360px;
+    position: relative;
+  }
+  .map-container iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 2rem;
+    padding: .85rem 2.2rem;
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 50px;
+    font-size: .82rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .25s, transform .25s;
+  }
+  .map-link:hover { background: var(--blue-deep); transform: translateY(-2px); }
+
+  #rsvp {
+    background: linear-gradient(160deg, #f5f2ec 0%, #edf2f8 100%);
+    max-width: 100%;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
+  }
+  #rsvp .details-inner { max-width: 600px; margin: 0 auto; }
+  #rsvp > .details-inner > p { margin: 0 auto 2.5rem; color: #4a5e6a; }
+
+  .rsvp-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: .5rem;
+  }
+  .rsvp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+  .rsvp-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.13); }
+  .rsvp-btn:active { transform: translateY(-1px); }
+  .rsvp-btn-bohdan { background: var(--ink); color: var(--white); }
+  .rsvp-btn-inna { background: var(--white); color: var(--ink); border: 1.5px solid #cdd5df; }
+  .tg-icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+  footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    background: var(--ink);
+  }
+  .footer-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: #e8eef5;
+    margin-bottom: .8rem;
+  }
+  footer p { font-size: .75rem; color: #4a6070; letter-spacing: .15em; text-transform: uppercase; max-width: 100%; }
+
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0%   { opacity:0; transform: translateY(-20px) rotate(0deg); }
+    10%  { opacity:.35; }
+    90%  { opacity:.25; }
+    100% { opacity:0; transform: translateY(100vh) rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, .reveal { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+    .petal { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <svg class="floral-tl" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g opacity=".9">
+      <ellipse cx="130" cy="110" rx="72" ry="68" fill="#c8dde8" opacity=".55"/>
+      <ellipse cx="130" cy="110" rx="50" ry="48" fill="#a8c4d8" opacity=".6"/>
+      <ellipse cx="130" cy="110" rx="30" ry="28" fill="#6b9bb8" opacity=".55"/>
+      <ellipse cx="130" cy="108" rx="14" ry="13" fill="#3d6e8a" opacity=".5"/>
+      <ellipse cx="68"  cy="70"  rx="28" ry="18" fill="#a8c4d8" opacity=".45" transform="rotate(-30 68 70)"/>
+      <ellipse cx="155" cy="48"  rx="25" ry="16" fill="#a8c4d8" opacity=".4"  transform="rotate(20 155 48)"/>
+      <ellipse cx="192" cy="110" rx="22" ry="15" fill="#a8c4d8" opacity=".4"  transform="rotate(60 192 110)"/>
+      <ellipse cx="170" cy="170" rx="24" ry="15" fill="#a8c4d8" opacity=".4"  transform="rotate(-50 170 170)"/>
+      <ellipse cx="30"  cy="140" rx="16" ry="22" fill="#b9cfe0" opacity=".5"/>
+      <ellipse cx="30"  cy="140" rx="8"  ry="11" fill="#7aafc8" opacity=".55"/>
+      <ellipse cx="220" cy="55"  rx="14" ry="20" fill="#b9cfe0" opacity=".4"/>
+      <ellipse cx="220" cy="55"  rx="7"  ry="10" fill="#7aafc8" opacity=".45"/>
+      <path d="M 80 200 Q 110 160 130 178" stroke="#5a8a6e" stroke-width="1.5" fill="none" opacity=".5"/>
+      <ellipse cx="75" cy="208" rx="16" ry="9" fill="#7aaa84" opacity=".4" transform="rotate(-40 75 208)"/>
+      <path d="M 170 200 Q 190 230 160 250" stroke="#5a8a6e" stroke-width="1.5" fill="none" opacity=".4"/>
+      <ellipse cx="152" cy="258" rx="14" ry="8" fill="#7aaa84" opacity=".35" transform="rotate(30 152 258)"/>
+      <path d="M 30 80 Q 50 110 40 140" stroke="#5a8a6e" stroke-width="1.5" fill="none" opacity=".4"/>
+      <ellipse cx="18"  cy="100" rx="13" ry="7" fill="#7aaa84" opacity=".35" transform="rotate(-60 18 100)"/>
+      <path d="M 200 10 Q 210 40 200 70" stroke="#5a8a6e" stroke-width="1" fill="none" opacity=".45"/>
+      <ellipse cx="215" cy="25"  rx="10" ry="6"  fill="#9aba9e" opacity=".4" transform="rotate(30 215 25)"/>
+      <ellipse cx="185" cy="50"  rx="10" ry="6"  fill="#9aba9e" opacity=".35" transform="rotate(-20 185 50)"/>
+    </g>
+  </svg>
+  <svg class="floral-br" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g opacity=".9">
+      <ellipse cx="130" cy="110" rx="72" ry="68" fill="#c8dde8" opacity=".55"/>
+      <ellipse cx="130" cy="110" rx="50" ry="48" fill="#a8c4d8" opacity=".6"/>
+      <ellipse cx="130" cy="110" rx="30" ry="28" fill="#6b9bb8" opacity=".55"/>
+      <ellipse cx="130" cy="108" rx="14" ry="13" fill="#3d6e8a" opacity=".5"/>
+      <ellipse cx="68"  cy="70"  rx="28" ry="18" fill="#a8c4d8" opacity=".45" transform="rotate(-30 68 70)"/>
+      <ellipse cx="155" cy="48"  rx="25" ry="16" fill="#a8c4d8" opacity=".4"  transform="rotate(20 155 48)"/>
+      <ellipse cx="192" cy="110" rx="22" ry="15" fill="#a8c4d8" opacity=".4"  transform="rotate(60 192 110)"/>
+      <ellipse cx="170" cy="170" rx="24" ry="15" fill="#a8c4d8" opacity=".4"  transform="rotate(-50 170 170)"/>
+      <ellipse cx="30"  cy="140" rx="16" ry="22" fill="#b9cfe0" opacity=".5"/>
+      <ellipse cx="30"  cy="140" rx="8"  ry="11" fill="#7aafc8" opacity=".55"/>
+      <ellipse cx="220" cy="55"  rx="14" ry="20" fill="#b9cfe0" opacity=".4"/>
+      <ellipse cx="220" cy="55"  rx="7"  ry="10" fill="#7aafc8" opacity=".45"/>
+      <path d="M 80 200 Q 110 160 130 178" stroke="#5a8a6e" stroke-width="1.5" fill="none" opacity=".5"/>
+      <ellipse cx="75" cy="208" rx="16" ry="9" fill="#7aaa84" opacity=".4" transform="rotate(-40 75 208)"/>
+      <path d="M 170 200 Q 190 230 160 250" stroke="#5a8a6e" stroke-width="1.5" fill="none" opacity=".4"/>
+      <ellipse cx="152" cy="258" rx="14" ry="8" fill="#7aaa84" opacity=".35" transform="rotate(30 152 258)"/>
+      <path d="M 30 80 Q 50 110 40 140" stroke="#5a8a6e" stroke-width="1.5" fill="none" opacity=".4"/>
+      <ellipse cx="18"  cy="100" rx="13" ry="7" fill="#7aaa84" opacity=".35" transform="rotate(-60 18 100)"/>
+      <path d="M 200 10 Q 210 40 200 70" stroke="#5a8a6e" stroke-width="1" fill="none" opacity=".45"/>
+      <ellipse cx="215" cy="25"  rx="10" ry="6"  fill="#9aba9e" opacity=".4" transform="rotate(30 215 25)"/>
+      <ellipse cx="185" cy="50"  rx="10" ry="6"  fill="#9aba9e" opacity=".35" transform="rotate(-20 185 50)"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Запрошення на весілля</span>
+    <div class="hero-names">
+      <span class="name-top">Богдан</span>
+      <span class="name-connector">та</span>
+      <span class="name-bottom">Інна</span>
+    </div>
+    <div class="hero-date">20 серпня · 2026 · 15:00</div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>гортай</span>
+  </div>
+</section>
+
+<section id="invitation">
+  <span class="section-label reveal">З любов'ю запрошуємо</span>
+  <h2 class="reveal">
+    <span class="invite-names" id="guestGreeting">Дорогі гості,</span>
+    <span id="guestMessage">запрошуємо вас на весілля</span>
+  </h2>
+</section>
+
+<div class="divider">
+  <svg width="120" height="24" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="0" y1="12" x2="48" y2="12" stroke="currentColor" stroke-width="1"/>
+    <circle cx="60" cy="12" r="4" fill="currentColor"/>
+    <line x1="72" y1="12" x2="120" y2="12" stroke="currentColor" stroke-width="1"/>
+  </svg>
+</div>
+
+<div id="details">
+  <div class="details-inner">
+    <span class="section-label reveal">Деталі свята</span>
+    <h2 class="reveal">Коли і де це відбудеться</h2>
+    <div class="details-grid">
+      <div class="detail-card reveal" style="transition-delay:.1s">
+        <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <h3>20 серпня 2026</h3>
+        <p>Четвер<br>15:00 — 20:00</p>
+      </div>
+      <div class="detail-card reveal" style="transition-delay:.2s">
+        <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <h3>Комплекс «Гостевія»</h3>
+        <p>Затишний комплекс відпочинку<br>в оточенні природи</p>
+      </div>
+      <div class="detail-card reveal" style="transition-delay:.3s">
+        <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <h3>5 годин свята</h3>
+        <p>Церемонія, банкет<br>та завершення о 20:00</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="palette">
+  <span class="section-label reveal">Дрескод</span>
+  <h2 class="reveal">Весілля відбудеться<br>у таких кольорах</h2>
+  <div class="palette-strip reveal">
+    <div class="swatch" style="background:#a4af8a"><span style="color:#fff"></span></div>
+    <div class="swatch" style="background:#b1c0dd"><span style="color:#fff"></span></div>
+    <div class="swatch" style="background:#ffe8c0"><span style="color:#9a7a50"></span></div>
+    <div class="swatch" style="background:#ffffff; border: 1px solid #e0e0e0;"><span style="color:#aaa"></span></div>
+  </div>
+  <p class="palette-note reveal">Просимо враховувати кольорову палітру при виборі вбрання 💙</p>
+</section>
+
+<div class="divider">
+  <svg width="120" height="24" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="0" y1="12" x2="48" y2="12" stroke="#b1c0dd" stroke-width="1" opacity=".5"/>
+    <circle cx="60" cy="12" r="4" fill="#b1c0dd" opacity=".5"/>
+    <line x1="72" y1="12" x2="120" y2="12" stroke="#b1c0dd" stroke-width="1" opacity=".5"/>
+  </svg>
+</div>
+
+<div id="timeline">
+  <div class="details-inner">
+    <span class="section-label reveal">Програма свята</span>
+    <h2 class="reveal">Як пройде наш день</h2>
+    <div class="timeline-list">
+      <div class="tl-item reveal" style="transition-delay:.05s">
+        <span class="tl-time">14:30</span>
+        <h3>Збір гостей</h3>
+      </div>
+      <div class="tl-item reveal" style="transition-delay:.15s">
+        <span class="tl-time">15:00</span>
+        <h3>Вінчання</h3>
+      </div>
+      <div class="tl-item reveal" style="transition-delay:.45s">
+        <span class="tl-time">20:00</span>
+        <h3>Завершення свята</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="location">
+  <span class="section-label reveal">Як нас знайти</span>
+  <h2 class="reveal">Комплекс відпочинку<br>«Гостевія»</h2>
+  <p class="reveal" style="margin: 0 auto;">Затишне місце, де природа зустрічається з елегантністю.</p>
+  <div class="map-container reveal">
+    <iframe src="https://maps.google.com/maps?q=Гостевія&output=embed" title="Карта: Комплекс відпочинку Гостевія" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <a href="https://maps.app.goo.gl/MmxZtRQtJZdwhu5N6" target="_blank" rel="noopener" class="map-link reveal">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+      <circle cx="12" cy="9" r="2.5"/>
+    </svg>
+    Прокласти маршрут
+  </a>
+</section>
+
+<div id="rsvp">
+  <div class="details-inner">
+    <span class="section-label reveal">Підтвердження участі</span>
+    <h2 class="reveal">Чи будете ви?</h2>
+    <p class="reveal">Просимо підтвердити вашу присутність до <strong>20 липня 2026&nbsp;року</strong>, написавши нареченому або нареченій у Telegram.</p>
+    <div class="rsvp-buttons reveal">
+      <a href="https://t.me/bohdan_fj" target="_blank" rel="noopener" class="rsvp-btn rsvp-btn-bohdan">
+        <svg class="tg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        Повідомити Богдану
+      </a>
+      <a href="https://t.me/lytvynenko_inna" target="_blank" rel="noopener" class="rsvp-btn rsvp-btn-inna">
+        <svg class="tg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        Повідомити Інні
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-names">Богдан та Інна</div>
+  <p>20 серпня 2026 · «Гостевія»</p>
+</footer>
+
+<div id="petals" aria-hidden="true"></div>
+
+<script>
+// ── Guest data (lookup by ID) ──
+const GUESTS = {
+  "v2Oy2E": { greeting: "Дорогі Віталій та Анна,",                      message: "запрошуємо вас на весілля" },
+  "d1M76P": { greeting: "Дорогі пастор Анатолій та Вероніка,",           message: "запрошуємо вас на весілля" },
+  "5Jep8b": { greeting: "Дорогі пастор Олександр та сестра Іра,",        message: "запрошуємо вас на весілля" },
+  "TrJQco": { greeting: "Дорогі Віталій та Ольга,",                      message: "запрошуємо вас на весілля" },
+  "ZxnnnW": { greeting: "Дорогі Олександр та Юлія,",                     message: "запрошуємо вас на весілля" },
+  "QDixYd": { greeting: "Дорогі Андрій та Василина,",                    message: "запрошуємо вас на весілля" },
+  "X4wqLf": { greeting: "Дорогий Саша,",                                 message: "запрошуємо тебе на весілля" },
+  "bkUNki": { greeting: "Дорогий Юра,",                                  message: "запрошуємо тебе на весілля" },
+  "ZIn6s0": { greeting: "Дорогі Тарас та Віка,",                         message: "запрошуємо вас на весілля" },
+  "z1aVZH": { greeting: "Дорога мамо Олена,",                            message: "запрошуємо тебе на весілля" },
+  "EMvO4d": { greeting: "Дорога Ольго,",                                 message: "запрошуємо тебе на весілля" },
+  "iefnUZ": { greeting: "Дорогий Дмитро,",                               message: "запрошуємо тебе на весілля" },
+  "CPKInJ": { greeting: "Дорогий Олексій,",                              message: "запрошуємо тебе на весілля" },
+  "4fvC4x": { greeting: "Дорогі Антон та Альона,",                       message: "запрошуємо вас на весілля" },
+  "pXweL3": { greeting: "Дорогий Гліб,",                                 message: "запрошуємо тебе на весілля" },
+  "neJkx9": { greeting: "Дорогий Віталік,",                              message: "запрошуємо тебе на весілля" },
+  "Jf8laM": { greeting: "Дорога мамо Ольго,",                            message: "запрошуємо тебе на весілля" },
+  "YjMLn9": { greeting: "Дорога Алла,",                                  message: "запрошуємо тебе на весілля" },
+  "YTYhYQ": { greeting: "Дорога Яна,",                                   message: "запрошуємо тебе на весілля" },
+  "vxLZbE": { greeting: "Дорогі Роман, Наталя, Денис та Марія,",         message: "запрошуємо вас на весілля" },
+  "Ga1AKk": { greeting: "Дорога Юлія і Дмитро,",                                  message: "запрошуємо вас на весілля" },
+  "yC4i4e": { greeting: "Дорога Олена та Олександр,",                                 message: "запрошуємо вас на весілля" },
+  "74Jqqy": { greeting: "Дорогий Влад,",                                 message: "запрошуємо тебе на весілля" },
+  "EnqwY7": { greeting: "Дорога Валерія,",                               message: "запрошуємо тебе на весілля" },
+  "ia23ek": { greeting: "Дорога Настя,",                                 message: "запрошуємо тебе на весілля" },
+  "5SeY0P": { greeting: "Дорога Дана,",                                  message: "запрошуємо тебе на весілля" },
+  "J9LWqB": { greeting: "Дорогі Сергій та Таня,",                        message: "запрошуємо вас на весілля" },
+  "Ql3bbE": { greeting: "Дорогі Максим та Катя,",                        message: "запрошуємо вас на весілля" },
+  "YcGlqV": { greeting: "Дорога Марина,",                                message: "запрошуємо тебе на весілля" },
+  "vILlql": { greeting: "Дорогі Артем та Катя,",                         message: "запрошуємо вас на весілля" },
+  "cAbtje": { greeting: "Дорога Інна,",                                  message: "запрошуємо тебе на весілля" },
+  "fNi70b": { greeting: "Дорога Олена,",                                 message: "запрошуємо тебе на весілля" },
+  "0oCTcc": { greeting: "Дорога Людмила,",                               message: "запрошуємо тебе на весілля" }
+};
+
+(function() {
+  const id = new URLSearchParams(window.location.search).get('id');
+  const guest = id && GUESTS[id];
+  const elGreeting = document.getElementById('guestGreeting');
+  const elMessage  = document.getElementById('guestMessage');
+
+  if (!id || !guest) {
+    // Show full-screen error overlay
+    const overlay = document.createElement('div');
+    overlay.style.cssText = `
+      position:fixed;inset:0;z-index:99999;
+      background:#fff;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:2rem;
+      font-family:'Montserrat',sans-serif;
+    `;
+    overlay.innerHTML = `
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#b1c0dd" stroke-width="1.5" style="margin-bottom:1.5rem">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <circle cx="12" cy="16" r=".5" fill="#b1c0dd"/>
+      </svg>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:300;color:#1C2B35;margin-bottom:.75rem;line-height:1.3;">
+        Посилання неточне
+      </p>
+      <p style="font-size:.9rem;color:#6b8090;max-width:30ch;line-height:1.7;">
+        Перевірте будь ласка посилання, яке ви отримали, і спробуйте ще раз.
+      </p>
+    `;
+    document.body.appendChild(overlay);
+    return;
+  }
+
+  elGreeting.textContent = guest.greeting;
+  elMessage.textContent  = guest.message;
+})();
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Floating petals ──
+const petalColors = ['#b1c0dd','#ccd8ee','#a4af8a','#ffe8c0','#d4e0f0'];
+const petalContainer = document.getElementById('petals');
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  function spawnPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random() * 12;
+    p.style.cssText = `left:${Math.random()*100}vw;width:${size}px;height:${size}px;background:${petalColors[Math.floor(Math.random()*petalColors.length)]};animation-duration:${7+Math.random()*8}s;animation-delay:${Math.random()*3}s;border-radius:${Math.random()>.5?'0 60% 0 60%':'60% 0 60% 0'};opacity:0;`;
+    petalContainer.appendChild(p);
+    setTimeout(() => p.remove(), 16000);
+  }
+  setInterval(spawnPetal, 1400);
+}
+</script>
+</body>
+</html>
